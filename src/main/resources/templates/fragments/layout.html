@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' · SMM Agency'">SMM Agency</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- Admin navigation -->
+<header th:fragment="adminNav(active)" class="topbar">
+    <a class="brand" th:href="@{/admin}">SMM<span>Agency</span></a>
+    <nav>
+        <a th:href="@{/admin}" th:classappend="${active == 'dashboard'} ? 'active'">Dashboard</a>
+        <a th:href="@{/admin/employees}" th:classappend="${active == 'employees'} ? 'active'">Employees</a>
+        <a th:href="@{/admin/departments}" th:classappend="${active == 'departments'} ? 'active'">Departments</a>
+        <a th:href="@{/admin/projects}" th:classappend="${active == 'projects'} ? 'active'">Projects</a>
+        <a th:href="@{/admin/requests}" th:classappend="${active == 'requests'} ? 'active'">Requests</a>
+    </nav>
+    <div class="user">
+        <span>Admin</span>
+        <form th:action="@{/logout}" method="post"><button class="btn secondary small">Log out</button></form>
+    </div>
+</header>
+
+<!-- Employee navigation -->
+<header th:fragment="employeeNav" class="topbar">
+    <a class="brand" th:href="@{/me}">SMM<span>Agency</span></a>
+    <nav>
+        <a th:href="@{/me}" class="active">My cabinet</a>
+    </nav>
+    <div class="user">
+        <span th:text="${currentUser?.name}">Employee</span>
+        <form th:action="@{/logout}" method="post"><button class="btn secondary small">Log out</button></form>
+    </div>
+</header>
+
+<!-- Flash messages and validation errors -->
+<div th:fragment="messages">
+    <div class="alert success" th:if="${success}" th:text="${success}"></div>
+    <div class="alert error" th:if="${error}" th:text="${error}"></div>
+    <div class="alert error" th:if="${errors}">
+        <ul><li th:each="e : ${errors}" th:text="${e}"></li></ul>
+    </div>
+</div>
+
+</body>
+</html>

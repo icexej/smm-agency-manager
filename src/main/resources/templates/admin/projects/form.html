@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${project.new} ? 'New project' : 'Edit project')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: adminNav('projects')}"></header>
+<main class="page" style="max-width:760px">
+    <p><a th:href="@{/admin/projects}">← Projects</a></p>
+    <h1 th:text="${project.new} ? 'New project' : 'Edit project'" style="margin-bottom:18px"></h1>
+
+    <div th:replace="~{fragments/layout :: messages}"></div>
+
+    <form class="card" th:object="${project}" method="post"
+          th:action="${project.new} ? @{/admin/projects} : @{/admin/projects/{id}(id=${project.id})}">
+        <div class="form-row">
+            <div class="field"><label for="name">Project name *</label>
+                <input id="name" th:field="*{name}" maxlength="100" required></div>
+            <div class="field"><label for="clientName">Client *</label>
+                <input id="clientName" th:field="*{clientName}" maxlength="100" required></div>
+        </div>
+        <div class="form-row">
+            <div class="field"><label for="budget">Budget, $ *</label>
+                <input id="budget" th:field="*{budget}" type="number" step="0.01" min="0" required></div>
+            <div class="field"><label for="deadline">Deadline</label>
+                <input id="deadline" th:field="*{deadline}" type="date"></div>
+        </div>
+        <div class="field"><label for="status">Status</label>
+            <select id="status" th:field="*{status}">
+                <option th:each="s : ${statuses}" th:value="${s}" th:text="${s.label}"></option>
+            </select>
+            <div class="hint">Completed projects become read-only</div></div>
+        <div class="field"><label for="description">Description</label>
+            <textarea id="description" th:field="*{description}" maxlength="500" rows="3"></textarea></div>
+        <div class="form-actions">
+            <button class="btn">Save</button>
+            <a class="btn secondary" th:href="${project.new} ? @{/admin/projects} : @{/admin/projects/{id}(id=${project.id})}">Cancel</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

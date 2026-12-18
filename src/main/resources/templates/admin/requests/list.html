@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Requests')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: adminNav('requests')}"></header>
+<main class="page">
+    <div class="page-head">
+        <div><h1>Employee requests</h1><span class="muted">Pending first, sorted by priority</span></div>
+    </div>
+
+    <div th:replace="~{fragments/layout :: messages}"></div>
+
+    <div class="filters">
+        <a class="btn small" th:classappend="${selectedStatus != null} ? 'secondary'" th:href="@{/admin/requests}">All</a>
+        <a th:each="s : ${statuses}" class="btn small" th:classappend="${s != selectedStatus} ? 'secondary'"
+           th:href="@{/admin/requests(status=${s})}" th:text="${s.label}"></a>
+    </div>
+
+    <div class="card table-card">
+        <table>
+            <thead><tr><th>#</th><th>Request</th><th>From</th><th>Priority</th><th>Status</th><th style="width:330px">Decision</th></tr></thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(requests)}"><td colspan="6" class="empty">No requests</td></tr>
+            <tr th:each="r : ${requests}">
+                <td class="muted" th:text="${r.id}"></td>
+                <td><strong th:text="${r.title}"></strong>
+                    <div class="small muted" th:text="${r.description}"></div>
+                    <div class="small muted" th:text="${#temporals.format(r.createdAt, 'dd MMM yyyy, HH:mm')}"></div></td>
+                <td><a th:href="@{/admin/employees/{id}(id=${r.employee.id})}" th:text="${r.employee.fullName}"></a></td>
+                <td><span class="badge" th:classappend="${r.priority.name()}" th:text="${r.priority.label}"></span></td>
+                <td><span class="badge" th:classappend="${r.status.name()}" th:text="${r.status.label}"></span></td>
+                <td>
+                    <form th:if="${r.pending}" method="post" th:action="@{/admin/requests/{id}/approve(id=${r.id})}">
+                        <input name="comment" placeholder="Comment (required to reject)" maxlength="255" style="margin-bottom:6px">
+                        <div class="actions" style="justify-content:flex-start">
+                            <button class="btn success small">Approve</button>
+                            <button class="btn danger small" th:formaction="@{/admin/requests/{id}/reject(id=${r.id})}">Reject</button>
+                        </div>
+                    </form>
+                    <span class="small" th:unless="${r.pending}" th:text="${r.adminComment} ?: '—'"></span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${employeeId} ? 'Edit employee' : 'New employee')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: adminNav('employees')}"></header>
+<main class="page" style="max-width:760px">
+    <p><a th:href="@{/admin/employees}">← Employees</a></p>
+    <h1 th:text="${employeeId} ? 'Edit employee' : 'New employee'" style="margin-bottom:18px">Employee</h1>
+
+    <div th:replace="~{fragments/layout :: messages}"></div>
+
+    <form class="card" th:object="${form}" method="post"
+          th:action="${employeeId} ? @{/admin/employees/{id}(id=${employeeId})} : @{/admin/employees}">
+        <div class="form-row">
+            <div class="field"><label for="fullName">Full name *</label>
+                <input id="fullName" th:field="*{fullName}" maxlength="100" required></div>
+            <div class="field"><label for="email">Email *</label>
+                <input id="email" th:field="*{email}" type="email" required></div>
+        </div>
+        <div class="form-row">
+            <div class="field"><label for="password" th:text="${employeeId} ? 'New password' : 'Password *'">Password</label>
+                <input id="password" name="password" type="password" th:required="${employeeId == null}">
+                <div class="hint" th:if="${employeeId}">Leave empty to keep the current password</div></div>
+            <div class="field"><label for="departmentId">Department</label>
+                <select id="departmentId" th:field="*{departmentId}">
+                    <option value="">— none —</option>
+                    <option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.name}"></option>
+                </select></div>
+        </div>
+        <div class="form-row">
+            <div class="field"><label for="baseSalary">Base salary, $ *</label>
+                <input id="baseSalary" th:field="*{baseSalary}" type="number" step="0.01" min="0" required></div>
+            <div class="field"><label for="experienceYears">Experience, years</label>
+                <input id="experienceYears" th:field="*{experienceYears}" type="number" min="0" max="60"></div>
+        </div>
+
+        <div class="field"><label for="role">Role *</label>
+            <select id="role" th:field="*{role}">
+                <option th:each="r : ${roles}" th:value="${r}" th:text="${r.label}"></option>
+            </select></div>
+
+        <div class="role-fields" data-role="SMM_MANAGER">
+            <div class="form-row">
+                <div class="field"><label for="platform">Platform *</label>
+                    <input id="platform" th:field="*{platform}" placeholder="Instagram, TikTok…"></div>
+                <div class="field"><label for="followersCount">Followers managed</label>
+                    <input id="followersCount" th:field="*{followersCount}" type="number" min="0"></div>
+            </div>
+            <div class="hint">Bonus: $2 per 1,000 followers (max $800)</div>
+        </div>
+        <div class="role-fields" data-role="CONTENT_CREATOR">
+            <div class="form-row">
+                <div class="field"><label for="contentType">Content type *</label>
+                    <input id="contentType" th:field="*{contentType}" placeholder="Reels, Photo, Copywriting…"></div>
+                <div class="field"><label for="weeklyVideos">Pieces per week</label>
+                    <input id="weeklyVideos" th:field="*{weeklyVideos}" type="number" min="0"></div>
+            </div>
+            <div class="hint">Bonus: $30 for each weekly piece of content</div>
+        </div>
+        <div class="role-fields" data-role="TARGETOLOGIST">
+            <div class="form-row">
+                <div class="field"><label for="adBudget">Monthly ad budget, $</label>
+                    <input id="adBudget" th:field="*{adBudget}" type="number" step="0.01" min="0"></div>
+                <div class="field"><label for="conversionRate">Conversion rate, %</label>
+                    <input id="conversionRate" th:field="*{conversionRate}" type="number" step="0.01" min="0" max="100"></div>
+            </div>
+            <div class="hint">Bonus: 3% of the ad budget + $20 per conversion point</div>
+        </div>
+
+        <div class="form-actions" style="margin-top:20px">
+            <button class="btn">Save</button>
+            <a class="btn secondary" th:href="${employeeId} ? @{/admin/employees/{id}(id=${employeeId})} : @{/admin/employees}">Cancel</a>
+        </div>
+    </form>
+</main>
+<script>
+    // show only the fields of the selected role
+    const roleSelect = document.getElementById('role');
+    function toggleRoleFields() {
+        document.querySelectorAll('.role-fields').forEach(block => {
+            block.style.display = block.dataset.role === roleSelect.value ? '' : 'none';
+        });
+    }
+    roleSelect.addEventListener('change', toggleRoleFields);
+    toggleRoleFields();
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My cabinet')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: employeeNav}"></header>
+<main class="page">
+    <div class="page-head">
+        <div>
+            <h1 th:text="'Hi, ' + ${employee.fullName} + '!'">Hi!</h1>
+            <span class="badge role" th:text="${employee.role.label}">Role</span>
+            <span class="muted small" th:if="${employee.department}" th:text="' · ' + ${employee.department.name}"></span>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/layout :: messages}"></div>
+
+    <div class="grid grid-3">
+        <div>
+            <!-- Projects -->
+            <section class="card">
+                <h2>My projects <span class="muted small" th:text="'(' + ${#lists.size(employee.projects)} + ')'"></span></h2>
+                <p class="muted" th:if="${#lists.isEmpty(employee.projects)}">You are not assigned to any project yet.</p>
+                <a class="project-tile" th:each="p : ${employee.projects}" th:href="@{/me/projects/{id}(id=${p.id})}">
+                    <div style="display:flex; justify-content:space-between; gap:10px">
+                        <strong th:text="${p.name}">Project</strong>
+                        <span>
+                            <span class="badge overdue" th:if="${p.overdue}">Overdue</span>
+                            <span class="badge" th:classappend="${p.status.name()}" th:text="${p.status.label}">Active</span>
+                        </span>
+                    </div>
+                    <div class="muted small">
+                        <span th:text="${p.clientName}">Client</span>
+                        <span th:if="${p.deadline}" th:text="' · deadline ' + ${#temporals.format(p.deadline, 'dd MMM yyyy')}"></span>
+                    </div>
+                </a>
+            </section>
+
+            <!-- Requests -->
+            <section class="card" id="requests">
+                <h2>My requests</h2>
+                <form th:action="@{/me/requests}" method="post">
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="title">What do you need?</label>
+                            <input id="title" name="title" maxlength="100" placeholder="e.g. New microphone" required>
+                        </div>
+                        <div class="field">
+                            <label for="priority">Priority</label>
+                            <select id="priority" name="priority">
+                                <option th:each="pr : ${priorities}" th:value="${pr}" th:text="${pr.label}"
+                                        th:selected="${pr.name() == 'MEDIUM'}"></option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="description">Details</label>
+                        <textarea id="description" name="description" maxlength="500" rows="2"></textarea>
+                    </div>
+                    <button class="btn">Send request</button>
+                </form>
+
+                <div style="margin-top:18px">
+                    <p class="muted" th:if="${#lists.isEmpty(requests)}">No requests yet.</p>
+                    <div class="request-item" th:each="r : ${requests}">
+                        <div style="display:flex; justify-content:space-between; gap:10px; align-items:center">
+                            <div>
+                                <strong th:text="${r.title}">Title</strong>
+                                <span class="badge" th:classappend="${r.priority.name()}" th:text="${r.priority.label}"></span>
+                                <span class="badge" th:classappend="${r.status.name()}" th:text="${r.status.label}"></span>
+                            </div>
+                            <form th:if="${r.pending}" th:action="@{/me/requests/{id}/cancel(id=${r.id})}" method="post" class="inline">
+                                <button class="btn danger small">Cancel</button>
+                            </form>
+                        </div>
+                        <div class="muted small" th:text="${#temporals.format(r.createdAt, 'dd MMM yyyy, HH:mm')}"></div>
+                        <div class="small" th:if="${r.description}" th:text="${r.description}"></div>
+                        <div class="comment" th:if="${r.adminComment}">Admin: <span th:text="${r.adminComment}"></span></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div>
+            <!-- Salary -->
+            <section class="card">
+                <h2>My salary</h2>
+                <div class="salary-line"><span class="muted">Base</span>
+                    <span th:text="'$' + ${#numbers.formatDecimal(employee.baseSalary, 1, 'COMMA', 2, 'POINT')}"></span></div>
+                <div class="salary-line"><span class="muted" th:text="'Experience (' + ${employee.experienceYears} + ' yrs)'"></span>
+                    <span th:text="'+$' + ${#numbers.formatDecimal(employee.experienceBonus, 1, 'COMMA', 2, 'POINT')}"></span></div>
+                <div class="salary-line"><span class="muted">Role bonus</span>
+                    <span th:text="'+$' + ${#numbers.formatDecimal(employee.roleBonus, 1, 'COMMA', 2, 'POINT')}"></span></div>
+                <div class="salary-line total"><span>Total / month</span>
+                    <span th:text="'$' + ${#numbers.formatDecimal(employee.calculateSalary(), 1, 'COMMA', 2, 'POINT')}"></span></div>
+            </section>
+
+            <!-- Profile -->
+            <section class="card" id="profile">
+                <h2>Profile</h2>
+                <dl class="kv">
+                    <dt>Email</dt><dd th:text="${employee.email}"></dd>
+                    <dt>Specialization</dt><dd th:text="${employee.specialization}"></dd>
+                    <dt>Department</dt><dd th:text="${employee.department?.name} ?: '—'"></dd>
+                    <dt>Experience</dt><dd th:text="${employee.experienceYears} + ' years'"></dd>
+                </dl>
+
+                <h2 style="margin-top:22px">Change password</h2>
+                <form th:action="@{/me/password}" method="post">
+                    <div class="field"><label for="cp">Current password</label>
+                        <input id="cp" name="currentPassword" type="password" required></div>
+                    <div class="field"><label for="np">New password</label>
+                        <input id="np" name="newPassword" type="password" required minlength="4"></div>
+                    <div class="field"><label for="rp">Repeat new password</label>
+                        <input id="rp" name="confirmPassword" type="password" required></div>
+                    <button class="btn secondary">Update password</button>
+                </form>
+            </section>
+        </div>
+    </div>
+</main>
+</body>
+</html>

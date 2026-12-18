@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Departments')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: adminNav('departments')}"></header>
+<main class="page">
+    <div class="page-head">
+        <div><h1>Departments</h1><span class="muted">Each employee belongs to one department</span></div>
+        <a class="btn" th:href="@{/admin/departments/new}">+ Add department</a>
+    </div>
+
+    <div th:replace="~{fragments/layout :: messages}"></div>
+
+    <div class="card table-card">
+        <table>
+            <thead><tr><th>Name</th><th>Description</th><th class="num">Employees</th><th></th></tr></thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(departments)}"><td colspan="4" class="empty">No departments yet</td></tr>
+            <tr th:each="d : ${departments}">
+                <td><a th:href="@{/admin/departments/{id}(id=${d.id})}"><strong th:text="${d.name}"></strong></a></td>
+                <td class="muted" th:text="${d.description} ?: '—'"></td>
+                <td class="num"><a th:href="@{/admin/employees(departmentId=${d.id})}" th:text="${d.employeeCount}"></a></td>
+                <td class="actions">
+                    <a class="btn secondary small" th:href="@{/admin/departments/{id}(id=${d.id})}">Edit</a>
+                    <form th:action="@{/admin/departments/{id}/delete(id=${d.id})}" method="post" class="inline"
+                          onsubmit="return confirm('Delete this department?')">
+                        <button class="btn danger small">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

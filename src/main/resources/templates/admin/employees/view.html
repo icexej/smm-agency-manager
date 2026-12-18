@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${employee.fullName})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: adminNav('employees')}"></header>
+<main class="page">
+    <p><a th:href="@{/admin/employees}">← Employees</a></p>
+    <div class="page-head">
+        <div>
+            <h1 th:text="${employee.fullName}">Name</h1>
+            <span class="badge role" th:text="${employee.role.label}"></span>
+            <span class="muted small" th:text="' · ' + ${employee.email}"></span>
+        </div>
+        <div class="actions">
+            <a class="btn secondary" th:href="@{/admin/employees/{id}/edit(id=${employee.id})}">Edit</a>
+            <form th:action="@{/admin/employees/{id}/delete(id=${employee.id})}" method="post" class="inline"
+                  onsubmit="return confirm('Delete this employee? Their requests and project memberships will be removed too.')">
+                <button class="btn danger">Delete</button>
+            </form>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/layout :: messages}"></div>
+
+    <div class="grid grid-2">
+        <section class="card">
+            <h2>Details</h2>
+            <dl class="kv">
+                <dt>Department</dt>
+                <dd><a th:if="${employee.department}" th:href="@{/admin/departments/{id}(id=${employee.department.id})}"
+                       th:text="${employee.department.name}"></a><span th:unless="${employee.department}">—</span></dd>
+                <dt>Specialization</dt><dd th:text="${employee.specialization}"></dd>
+                <dt>Experience</dt><dd th:text="${employee.experienceYears} + ' years'"></dd>
+            </dl>
+        </section>
+        <section class="card">
+            <h2>Salary</h2>
+            <div class="salary-line"><span class="muted">Base</span>
+                <span th:text="'$' + ${#numbers.formatDecimal(employee.baseSalary, 1, 'COMMA', 2, 'POINT')}"></span></div>
+            <div class="salary-line"><span class="muted">Experience bonus</span>
+                <span th:text="'+$' + ${#numbers.formatDecimal(employee.experienceBonus, 1, 'COMMA', 2, 'POINT')}"></span></div>
+            <div class="salary-line"><span class="muted">Role bonus</span>
+                <span th:text="'+$' + ${#numbers.formatDecimal(employee.roleBonus, 1, 'COMMA', 2, 'POINT')}"></span></div>
+            <div class="salary-line total"><span>Total</span>
+                <span th:text="'$' + ${#numbers.formatDecimal(employee.calculateSalary(), 1, 'COMMA', 2, 'POINT')}"></span></div>
+        </section>
+    </div>
+
+    <section class="card" style="margin-top:18px">
+        <h2>Projects <span class="muted small" th:text="'(' + ${#lists.size(employee.projects)} + ')'"></span></h2>
+        <p class="muted" th:if="${#lists.isEmpty(employee.projects)}">Not assigned to any project.</p>
+        <div class="chip-list">
+            <a class="chip" th:each="p : ${employee.projects}" th:href="@{/admin/projects/{id}(id=${p.id})}"
+               th:text="${p.name} + ' · ' + ${p.status.label}"></a>
+        </div>
+    </section>
+</main>
+</body>
+</html>

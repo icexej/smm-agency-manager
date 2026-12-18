@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: adminNav('dashboard')}"></header>
+<main class="page">
+    <div class="page-head">
+        <div><h1>Dashboard</h1><span class="muted">Agency overview</span></div>
+    </div>
+
+    <div class="grid grid-4">
+        <div class="card stat"><div class="label">Employees</div><div class="value" th:text="${employeeCount}">0</div></div>
+        <div class="card stat"><div class="label">Active projects</div><div class="value" th:text="${#lists.size(activeProjects)}">0</div></div>
+        <div class="card stat"><div class="label">Pending requests</div><div class="value" th:text="${pendingCount}">0</div></div>
+        <div class="card stat accent"><div class="label">Monthly payroll</div>
+            <div class="value" th:text="'$' + ${#numbers.formatDecimal(totalPayroll, 1, 'COMMA', 0, 'POINT')}">0</div></div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:18px">
+        <section class="card">
+            <h2>Payroll by role</h2>
+            <div th:each="entry : ${payrollByRole}" style="margin-bottom:14px">
+                <div style="display:flex; justify-content:space-between">
+                    <span th:text="${entry.key.label}">Role</span>
+                    <strong th:text="'$' + ${#numbers.formatDecimal(entry.value, 1, 'COMMA', 2, 'POINT')}"></strong>
+                </div>
+                <div class="bar"><span th:style="'width:' + (${totalPayroll} > 0 ? ${entry.value * 100 / totalPayroll} : 0) + '%'"></span></div>
+            </div>
+            <p class="muted small" style="margin-bottom:0">
+                Average salary: <strong th:text="'$' + ${#numbers.formatDecimal(averageSalary, 1, 'COMMA', 2, 'POINT')}"></strong>
+                · <span th:text="${departmentCount}"></span> departments
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Top earners</h2>
+            <table>
+                <tr th:each="e : ${topEarners}">
+                    <td><a th:href="@{/admin/employees/{id}(id=${e.id})}" th:text="${e.fullName}"></a></td>
+                    <td><span class="badge role" th:text="${e.role.label}"></span></td>
+                    <td class="num" th:text="'$' + ${#numbers.formatDecimal(e.calculateSalary(), 1, 'COMMA', 2, 'POINT')}"></td>
+                </tr>
+            </table>
+        </section>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:18px">
+        <section class="card">
+            <h2>Active projects</h2>
+            <p class="muted" th:if="${#lists.isEmpty(activeProjects)}">No active projects.</p>
+            <a class="project-tile" th:each="p : ${activeProjects}" th:href="@{/admin/projects/{id}(id=${p.id})}">
+                <div style="display:flex; justify-content:space-between">
+                    <strong th:text="${p.name}"></strong>
+                    <span class="badge overdue" th:if="${p.overdue}">Overdue</span>
+                </div>
+                <div class="muted small" th:text="${p.clientName} + ' · ' + ${#lists.size(p.members)} + ' people · deadline ' + ${#temporals.format(p.deadline, 'dd MMM')}"></div>
+            </a>
+        </section>
+
+        <section class="card">
+            <h2>Waiting for your decision</h2>
+            <p class="muted" th:if="${#lists.isEmpty(pendingRequests)}">All requests are processed 🎉</p>
+            <div class="request-item" th:each="r : ${pendingRequests}">
+                <strong th:text="${r.title}"></strong>
+                <span class="badge" th:classappend="${r.priority.name()}" th:text="${r.priority.label}"></span>
+                <div class="muted small" th:text="${r.employee.fullName} + ' · ' + ${#temporals.format(r.createdAt, 'dd MMM, HH:mm')}"></div>
+            </div>
+            <a th:if="${pendingCount > 0}" class="btn secondary small" th:href="@{/admin/requests(status='PENDING')}" style="margin-top:10px">Review requests</a>
+        </section>
+    </div>
+</main>
+</body>
+</html>

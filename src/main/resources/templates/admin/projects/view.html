@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${project.name})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: adminNav('projects')}"></header>
+<main class="page">
+    <p><a th:href="@{/admin/projects}">← Projects</a></p>
+    <div class="page-head">
+        <div>
+            <h1 th:text="${project.name}">Project</h1>
+            <span class="badge" th:classappend="${project.status.name()}" th:text="${project.status.label}"></span>
+            <span class="badge overdue" th:if="${project.overdue}">Overdue</span>
+            <span class="muted small" th:text="' · client: ' + ${project.clientName}"></span>
+        </div>
+        <div class="actions">
+            <a class="btn secondary" th:if="${project.editable}" th:href="@{/admin/projects/{id}/edit(id=${project.id})}">Edit</a>
+            <form th:action="@{/admin/projects/{id}/delete(id=${project.id})}" method="post" class="inline"
+                  onsubmit="return confirm('Delete this project?')">
+                <button class="btn danger">Delete</button>
+            </form>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/layout :: messages}"></div>
+
+    <div class="grid grid-3">
+        <section class="card">
+            <h2>Team <span class="muted small" th:text="'(' + ${#lists.size(project.members)} + ')'"></span></h2>
+            <p class="muted" th:if="${#lists.isEmpty(project.members)}">Nobody is assigned yet.</p>
+            <table th:unless="${#lists.isEmpty(project.members)}">
+                <tr th:each="m : ${project.members}">
+                    <td><a th:href="@{/admin/employees/{id}(id=${m.id})}" th:text="${m.fullName}"></a></td>
+                    <td><span class="badge role" th:text="${m.role.label}"></span></td>
+                    <td class="num" th:text="'$' + ${#numbers.formatDecimal(m.calculateSalary(), 1, 'COMMA', 2, 'POINT')}"></td>
+                    <td class="actions">
+                        <form th:if="${project.editable}" th:action="@{/admin/projects/{id}/members/{eid}/remove(id=${project.id}, eid=${m.id})}"
+                              method="post" class="inline">
+                            <button class="btn danger small">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+            </table>
+
+            <form th:if="${project.editable and !#lists.isEmpty(availableEmployees)}" class="filters" style="margin:18px 0 0"
+                  th:action="@{/admin/projects/{id}/members(id=${project.id})}" method="post">
+                <div class="field" style="flex:1"><label for="employeeId">Add to team</label>
+                    <select id="employeeId" name="employeeId">
+                        <option th:each="e : ${availableEmployees}" th:value="${e.id}"
+                                th:text="${e.fullName} + ' — ' + ${e.role.label}"></option>
+                    </select></div>
+                <button class="btn">Add</button>
+            </form>
+            <p class="muted small" th:unless="${project.editable}" style="margin-bottom:0">This project is completed, the team cannot be changed.</p>
+        </section>
+
+        <section class="card">
+            <h2>Details</h2>
+            <dl class="kv" style="grid-template-columns:110px 1fr">
+                <dt>Deadline</dt><dd th:text="${project.deadline} ? ${#temporals.format(project.deadline, 'dd MMM yyyy')} : '—'"></dd>
+                <dt>Budget</dt><dd th:text="'$' + ${#numbers.formatDecimal(project.budget, 1, 'COMMA', 2, 'POINT')}"></dd>
+                <dt>Team cost</dt><dd th:text="'$' + ${#numbers.formatDecimal(project.teamCost, 1, 'COMMA', 2, 'POINT')} + ' / mo'"></dd>
+                <dt>About</dt><dd th:text="${project.description} ?: '—'"></dd>
+            </dl>
+        </section>
+    </div>
+</main>
+</body>
+</html>

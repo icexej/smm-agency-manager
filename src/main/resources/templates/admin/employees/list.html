@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Employees')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: adminNav('employees')}"></header>
+<main class="page">
+    <div class="page-head">
+        <div><h1>Employees</h1><span class="muted" th:text="${#lists.size(employees)} + ' found'"></span></div>
+        <a class="btn" th:href="@{/admin/employees/new}">+ Add employee</a>
+    </div>
+
+    <div th:replace="~{fragments/layout :: messages}"></div>
+
+    <form class="filters" th:action="@{/admin/employees}" method="get">
+        <div class="field" style="flex:1"><label for="q">Search</label>
+            <input id="q" name="q" th:value="${q}" placeholder="Name or email"></div>
+        <div class="field"><label for="role">Role</label>
+            <select id="role" name="role">
+                <option value="">All roles</option>
+                <option th:each="r : ${roles}" th:value="${r}" th:text="${r.label}" th:selected="${r == selectedRole}"></option>
+            </select></div>
+        <div class="field"><label for="dep">Department</label>
+            <select id="dep" name="departmentId">
+                <option value="">All departments</option>
+                <option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.name}" th:selected="${d.id == selectedDepartmentId}"></option>
+            </select></div>
+        <div class="field"><label for="sort">Sort by</label>
+            <select id="sort" name="sort">
+                <option value="name" th:selected="${sort == 'name'}">Name</option>
+                <option value="salary" th:selected="${sort == 'salary'}">Salary ↓</option>
+                <option value="experience" th:selected="${sort == 'experience'}">Experience ↓</option>
+            </select></div>
+        <button class="btn secondary">Apply</button>
+        <a class="btn secondary" th:href="@{/admin/employees}">Reset</a>
+    </form>
+
+    <div class="card table-card">
+        <table>
+            <thead><tr><th>Name</th><th>Role</th><th>Department</th><th>Specialization</th><th class="num">Exp.</th><th class="num">Salary</th><th></th></tr></thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(employees)}"><td colspan="7" class="empty">No employees match the filters</td></tr>
+            <tr th:each="e : ${employees}">
+                <td><a th:href="@{/admin/employees/{id}(id=${e.id})}"><strong th:text="${e.fullName}"></strong></a>
+                    <div class="muted small" th:text="${e.email}"></div></td>
+                <td><span class="badge role" th:text="${e.role.label}"></span></td>
+                <td th:text="${e.department?.name} ?: '—'"></td>
+                <td class="small" th:text="${e.specialization}"></td>
+                <td class="num" th:text="${e.experienceYears}"></td>
+                <td class="num"><strong th:text="'$' + ${#numbers.formatDecimal(e.calculateSalary(), 1, 'COMMA', 2, 'POINT')}"></strong></td>
+                <td class="actions">
+                    <a class="btn secondary small" th:href="@{/admin/employees/{id}/edit(id=${e.id})}">Edit</a>
+                    <form th:action="@{/admin/employees/{id}/delete(id=${e.id})}" method="post" class="inline"
+                          onsubmit="return confirm('Delete this employee?')">
+                        <button class="btn danger small">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

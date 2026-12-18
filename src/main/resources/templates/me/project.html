@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${project.name})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: employeeNav}"></header>
+<main class="page">
+    <p><a th:href="@{/me}">← My cabinet</a></p>
+    <div class="page-head">
+        <div>
+            <h1 th:text="${project.name}">Project</h1>
+            <span class="muted" th:text="'Client: ' + ${project.clientName}"></span>
+        </div>
+        <span>
+            <span class="badge overdue" th:if="${project.overdue}">Overdue</span>
+            <span class="badge" th:classappend="${project.status.name()}" th:text="${project.status.label}"></span>
+        </span>
+    </div>
+
+    <div class="grid grid-2">
+        <section class="card">
+            <h2>About</h2>
+            <dl class="kv">
+                <dt>Deadline</dt><dd th:text="${project.deadline} ? ${#temporals.format(project.deadline, 'dd MMMM yyyy')} : '—'"></dd>
+                <dt>Budget</dt><dd th:text="'$' + ${#numbers.formatDecimal(project.budget, 1, 'COMMA', 0, 'POINT')}"></dd>
+                <dt>Description</dt><dd th:text="${project.description} ?: '—'"></dd>
+            </dl>
+        </section>
+        <section class="card">
+            <h2>Team <span class="muted small" th:text="'(' + ${#lists.size(project.members)} + ')'"></span></h2>
+            <table>
+                <tr th:each="m : ${project.members}">
+                    <td><strong th:text="${m.fullName}"></strong>
+                        <span class="muted small" th:if="${m.id == currentUser.id}">(you)</span></td>
+                    <td><span class="badge role" th:text="${m.role.label}"></span></td>
+                    <td class="muted small" th:text="${m.email}"></td>
+                </tr>
+            </table>
+        </section>
+    </div>
+</main>
+</body>
+</html>

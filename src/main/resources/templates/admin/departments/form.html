@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${department.new} ? 'New department' : ${department.name})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: adminNav('departments')}"></header>
+<main class="page" style="max-width:760px">
+    <p><a th:href="@{/admin/departments}">← Departments</a></p>
+    <h1 th:text="${department.new} ? 'New department' : 'Edit department'" style="margin-bottom:18px"></h1>
+
+    <div th:replace="~{fragments/layout :: messages}"></div>
+
+    <form class="card" th:object="${department}" method="post"
+          th:action="${department.new} ? @{/admin/departments} : @{/admin/departments/{id}(id=${department.id})}">
+        <div class="field"><label for="name">Name *</label>
+            <input id="name" th:field="*{name}" maxlength="100" required></div>
+        <div class="field"><label for="description">Description</label>
+            <textarea id="description" th:field="*{description}" maxlength="255" rows="2"></textarea></div>
+        <div class="form-actions">
+            <button class="btn">Save</button>
+            <a class="btn secondary" th:href="@{/admin/departments}">Cancel</a>
+        </div>
+    </form>
+
+    <section class="card" th:unless="${department.new}">
+        <h2>Employees <span class="muted small" th:text="'(' + ${#lists.size(department.employees)} + ')'"></span></h2>
+        <p class="muted" th:if="${#lists.isEmpty(department.employees)}">No employees in this department.</p>
+        <table th:unless="${#lists.isEmpty(department.employees)}">
+            <tr th:each="e : ${department.employees}">
+                <td><a th:href="@{/admin/employees/{id}(id=${e.id})}" th:text="${e.fullName}"></a></td>
+                <td><span class="badge role" th:text="${e.role.label}"></span></td>
+                <td class="num" th:text="'$' + ${#numbers.formatDecimal(e.calculateSalary(), 1, 'COMMA', 2, 'POINT')}"></td>
+            </tr>
+        </table>
+    </section>
+</main>
+</body>
+</html>
