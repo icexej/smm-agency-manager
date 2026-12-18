@@ -34,6 +34,34 @@ Every employee also gets **+5% of the base salary per year of experience** (up t
 - An employee can have at most 5 pending requests and can cancel only their own pending ones.
 - Only pending requests can be processed; rejecting requires a comment.
 
+## Screenshots
+
+### Employee cabinet
+
+| Login | Salary, projects and requests |
+|---|---|
+| ![Login](docs/screenshots/login.jpg) | ![Employee cabinet](docs/screenshots/employee-cabinet.jpg) |
+
+| Project page and team |
+|---|
+| ![Employee project](docs/screenshots/employee-project.jpg) |
+
+### Admin panel
+
+| Dashboard | Employees sorted by salary |
+|---|---|
+| ![Admin dashboard](docs/screenshots/admin-dashboard.jpg) | ![Employees](docs/screenshots/admin-employees.jpg) |
+
+| Project team | Requests |
+|---|---|
+| ![Project team](docs/screenshots/admin-project-team.jpg) | ![Requests](docs/screenshots/admin-requests.jpg) |
+
+### Validation and business rules
+
+| Validation errors | Department with employees cannot be deleted |
+|---|---|
+| ![Validation](docs/screenshots/validation-errors.jpg) | ![Business rule](docs/screenshots/business-rule.jpg) |
+
 ## Tech stack
 
 - Java 21+, Spring Boot 4.2 (Spring MVC, Thymeleaf)
