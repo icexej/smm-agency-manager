@@ -162,4 +162,4 @@ Run the tests:
 
 ## Author
 
-Alymbekova Aisulu, COMFCI-25, Ala-Too International University
+Alymbekova Aisulu, COMCIF-25, Ala-Too International University
