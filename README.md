@@ -86,6 +86,17 @@ com.smmagency
 Request flow: **Controller → Service → Repository (interface) → JdbcTemplate → H2**.
 All dependencies are injected through **constructors** (Spring IoC / DI); controllers know only services, services know only repository interfaces.
 
+### UML class diagram
+
+![UML class diagram](docs/uml-class-diagram.png)
+
+- **Inheritance:** `BaseEntity` → `Employee` → `SocialMediaManager`, `ContentCreator`, `Targetologist`
+- **Realization:** `Employee` implements `Payable` and `Comparable<Employee>`
+- **Aggregation 1:N:** a `Department` has many employees
+- **Association N:M:** a `Project` has many members, an employee works on many projects
+- **Association 1:N:** an `Employee` sends many `EmployeeRequest`s
+- **Dependency:** `EmployeeFactory` creates the right `Employee` subclass for a `Role`
+
 ### OOP and patterns in the code
 
 | Concept | Where |

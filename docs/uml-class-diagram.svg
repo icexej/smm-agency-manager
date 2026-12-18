@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 690" font-family="Helvetica Neue, Arial, sans-serif">
+<defs>
+  <marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0 L12,6 L0,12 z" fill="#fff" stroke="#222" stroke-width="1.2"/></marker>
+  <marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#222" stroke-width="1.2"/></marker>
+  <marker id="dia" viewBox="0 0 18 10" refX="1" refY="5" markerWidth="18" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,5 L9,0 L17,5 L9,10 z" fill="#fff" stroke="#222" stroke-width="1.2"/></marker>
+</defs>
+<style>
+  .box { fill: #fff; stroke: #222; stroke-width: 1.2; }
+  .hdr { fill: #f3e6ee; stroke: #222; stroke-width: 1.2; }
+  .name { font-size: 12px; font-weight: bold; text-anchor: middle; }
+  .abs { font-style: italic; }
+  .st { font-size: 9.5px; text-anchor: middle; fill: #444; }
+  .m { font-size: 10.5px; fill: #111; }
+  .lbl { font-size: 10px; fill: #222; }
+  .line { stroke: #222; stroke-width: 1.2; fill: none; }
+  .dash { stroke-dasharray: 5 4; }
+</style>
+
+<!-- Payable -->
+<rect class="box" x="8" y="10" width="200" height="58"/>
+<rect class="hdr" x="8" y="10" width="200" height="32"/>
+<text class="st" x="108" y="22">«interface»</text>
+<text class="name" x="108" y="36">Payable</text>
+<text class="m" x="14" y="58">+ calculateSalary(): double</text>
+
+<!-- BaseEntity -->
+<rect class="box" x="245" y="10" width="240" height="100"/>
+<rect class="hdr" x="245" y="10" width="240" height="22"/>
+<text class="name abs" x="365" y="26">BaseEntity</text>
+<text class="m" x="251" y="46">- id: Long</text>
+<line class="line" x1="245" y1="53" x2="485" y2="53"/>
+<text class="m" x="251" y="68">+ isNew(): boolean</text>
+<text class="m" x="251" y="83">+ equals(o: Object): boolean</text>
+<text class="m" x="251" y="98">+ hashCode(): int</text>
+
+<!-- EmployeeFactory -->
+<rect class="box" x="530" y="10" width="225" height="58"/>
+<rect class="hdr" x="530" y="10" width="225" height="22"/>
+<text class="name" x="642" y="26">EmployeeFactory</text>
+<text class="m" x="536" y="52">+ create(role: Role): Employee</text>
+
+<!-- Employee -->
+<rect class="box" x="230" y="150" width="300" height="270"/>
+<rect class="hdr" x="230" y="150" width="300" height="34"/>
+<text class="name abs" x="380" y="165">Employee</text>
+<text class="st" x="380" y="179">implements Payable, Comparable&lt;Employee&gt;</text>
+<text class="m" x="236" y="199">- fullName: String</text>
+<text class="m" x="236" y="214">- email: String</text>
+<text class="m" x="236" y="229">- password: String</text>
+<text class="m" x="236" y="244">- experienceYears: int</text>
+<text class="m" x="236" y="259">- baseSalary: double</text>
+<text class="m" x="236" y="274">- department: Department</text>
+<text class="m" x="236" y="289">- projects: List&lt;Project&gt;</text>
+<line class="line" x1="230" y1="296" x2="530" y2="296"/>
+<text class="m abs" x="236" y="311">+ getRole(): Role</text>
+<text class="m abs" x="236" y="326">+ getSpecialization(): String</text>
+<text class="m abs" x="236" y="341"># roleBonus(): double</text>
+<text class="m" x="236" y="356">+ getExperienceBonus(): double</text>
+<text class="m" x="236" y="371">+ calculateSalary(): double {final}</text>
+<text class="m" x="236" y="386">+ checkPassword(p: String): boolean</text>
+<text class="m" x="236" y="401">+ compareTo(o: Employee): int</text>
+<text class="m" x="236" y="415">+ toString(): String</text>
+
+<!-- Department -->
+<rect class="box" x="8" y="185" width="180" height="112"/>
+<rect class="hdr" x="8" y="185" width="180" height="22"/>
+<text class="name" x="98" y="201">Department</text>
+<text class="m" x="14" y="222">- name: String</text>
+<text class="m" x="14" y="237">- description: String</text>
+<text class="m" x="14" y="252">- employees: List&lt;Employee&gt;</text>
+<line class="line" x1="8" y1="259" x2="188" y2="259"/>
+<text class="m" x="14" y="274">+ getEmployees(): List</text>
+<text class="m" x="14" y="289">+ getEmployeeCount(): int</text>
+<text class="m" x="14" y="300"></text>
+
+<!-- Project -->
+<rect class="box" x="572" y="150" width="183" height="175"/>
+<rect class="hdr" x="572" y="150" width="183" height="22"/>
+<text class="name" x="663" y="166">Project</text>
+<text class="m" x="578" y="187">- name: String</text>
+<text class="m" x="578" y="202">- clientName: String</text>
+<text class="m" x="578" y="217">- budget: double</text>
+<text class="m" x="578" y="232">- status: ProjectStatus</text>
+<text class="m" x="578" y="247">- deadline: LocalDate</text>
+<text class="m" x="578" y="262">- members: List&lt;Employee&gt;</text>
+<line class="line" x1="572" y1="269" x2="755" y2="269"/>
+<text class="m" x="578" y="284">+ isEditable(): boolean</text>
+<text class="m" x="578" y="299">+ isOverdue(): boolean</text>
+<text class="m" x="578" y="314">+ getTeamCost(): double</text>
+
+<!-- EmployeeRequest -->
+<rect class="box" x="572" y="350" width="183" height="160"/>
+<rect class="hdr" x="572" y="350" width="183" height="22"/>
+<text class="name" x="663" y="366">EmployeeRequest</text>
+<text class="m" x="578" y="387">- title: String</text>
+<text class="m" x="578" y="402">- priority: Priority</text>
+<text class="m" x="578" y="417">- status: RequestStatus</text>
+<text class="m" x="578" y="432">- adminComment: String</text>
+<text class="m" x="578" y="447">- createdAt: LocalDateTime</text>
+<line class="line" x1="572" y1="454" x2="755" y2="454"/>
+<text class="m" x="578" y="469">+ approve(comment: String)</text>
+<text class="m" x="578" y="484">+ reject(comment: String)</text>
+<text class="m" x="578" y="499">+ isPending(): boolean</text>
+
+<!-- Subclasses -->
+<g>
+<rect class="box" x="8" y="560" width="240" height="118"/>
+<rect class="hdr" x="8" y="560" width="240" height="22"/>
+<text class="name" x="128" y="576">SocialMediaManager</text>
+<text class="m" x="14" y="597">- platform: String</text>
+<text class="m" x="14" y="612">- followersCount: int</text>
+<line class="line" x1="8" y1="619" x2="248" y2="619"/>
+<text class="m" x="14" y="634">+ getRole(): Role</text>
+<text class="m" x="14" y="649"># roleBonus(): double</text>
+<text class="m" x="14" y="664">+ getSpecialization(): String</text>
+</g>
+<g>
+<rect class="box" x="260" y="560" width="240" height="118"/>
+<rect class="hdr" x="260" y="560" width="240" height="22"/>
+<text class="name" x="380" y="576">ContentCreator</text>
+<text class="m" x="266" y="597">- contentType: String</text>
+<text class="m" x="266" y="612">- weeklyVideos: int</text>
+<line class="line" x1="260" y1="619" x2="500" y2="619"/>
+<text class="m" x="266" y="634">+ getRole(): Role</text>
+<text class="m" x="266" y="649"># roleBonus(): double</text>
+<text class="m" x="266" y="664">+ getSpecialization(): String</text>
+</g>
+<g>
+<rect class="box" x="512" y="560" width="243" height="118"/>
+<rect class="hdr" x="512" y="560" width="243" height="22"/>
+<text class="name" x="633" y="576">Targetologist</text>
+<text class="m" x="518" y="597">- adBudget: double</text>
+<text class="m" x="518" y="612">- conversionRate: double</text>
+<line class="line" x1="512" y1="619" x2="755" y2="619"/>
+<text class="m" x="518" y="634">+ getRole(): Role</text>
+<text class="m" x="518" y="649"># roleBonus(): double</text>
+<text class="m" x="518" y="664">+ getSpecialization(): String</text>
+</g>
+
+<!-- Generalization: subclasses -> Employee -->
+<polyline class="line" points="128,560 128,530 633,530 633,560"/>
+<line class="line" x1="380" y1="560" x2="380" y2="530"/>
+<line class="line" x1="380" y1="530" x2="380" y2="421" marker-end="url(#tri)"/>
+
+<!-- Employee -> BaseEntity -->
+<line class="line" x1="380" y1="150" x2="380" y2="111" marker-end="url(#tri)"/>
+
+<!-- Employee realizes Payable -->
+<line class="line dash" x1="300" y1="150" x2="110" y2="69" marker-end="url(#tri)"/>
+
+<!-- Factory creates Employee -->
+<line class="line dash" x1="640" y1="68" x2="505" y2="149" marker-end="url(#open)"/>
+<text class="lbl" x="602" y="112">«create»</text>
+
+<!-- Department 1 <>-- 0..* Employee -->
+<line class="line" x1="188" y1="245" x2="230" y2="245" marker-start="url(#dia)"/>
+<text class="lbl" x="192" y="239">1</text>
+<text class="lbl" x="207" y="260">0..*</text>
+
+<!-- Project N:M Employee -->
+<line class="line" x1="530" y1="215" x2="572" y2="215"/>
+<text class="lbl" x="534" y="209">0..*</text>
+<text class="lbl" x="548" y="230">0..*</text>
+
+<!-- Employee 1 -- 0..* EmployeeRequest -->
+<line class="line" x1="530" y1="395" x2="572" y2="395"/>
+<text class="lbl" x="535" y="389">1</text>
+<text class="lbl" x="548" y="410">0..*</text>
+</svg>
